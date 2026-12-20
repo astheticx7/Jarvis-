@@ -45,6 +45,24 @@ function jarvisSoch(baat){
   }
   return "Samajh gaya Boss, main isko yaad rakh raha hu, agli baar isse behtar jawab dunga. Yehi to mera alag dimaag hai.";
 }
+  function jarvisSoch(msg){
+  msg = msg.toLowerCase();
+
+if(msg.includes("video dekh") || msg.includes("video dikha")){ let q = msg.replace("video dekh","").replace("video dikha",""); window.open("https://www.youtube.com/results?search_query=" + q); return "Dekh Boss, maine YouTube pe dhundke khol diya " + q + " wala video!"; }
+if(msg.includes("dhundke lao") || msg.includes("search kar")){ let q = msg.replace("dhundke lao","").replace("search kar",""); window.open("https://www.google.com/search?q=" + q); return "Ho gaya Boss, Google pe dhundke la diya " + q + " ke baare me!"; }
+if(msg.includes("tension") || msg.includes("udaas") || msg.includes("sad") || msg.includes("pareshan")) return "Boss tension mat le, mai hu na tere saath. Thoda paani pi, gehri saans le, aur bol kya hua? Mai poora sununga, judge nahi karunga. Tu akela nahi hai!";
+if(msg.includes("gussa")) return "Boss gussa aana normal hai, lekin gusse me faisla mat le. Pehle thoda ruk ja, paani pi, phir soch. Bol kispe gussa aaya?";
+  if(msg.includes("yaad rakh")){ localStorage.setItem("yaad", msg); return "Yaad rakh liya Boss! Ab mai bhoolunga nahi!"; }if(msg.includes("kya yaad hai")){ return "Mujhe ye yaad hai Boss: " + (localStorage.getItem("yaad") || "Abhi kuch yaad nahi, tu kuch yaad karwa de!");
+  if(msg.includes("code") || msg.includes("coding")) return "Boss, tu code bol, mai likh deta hu. Konsi language? HTML, JS ya Python?"; 
+  if(msg.includes("trading") || msg.includes("trade")) return "Boss trading me pehle seekhna, phir paisa. Risk mat le, pehle demo me practice kar. Tu konsa coin dekh raha hai?";
+  if(msg.includes("trading") || msg.includes("trade") || msg.includes("crypto") || msg.includes("stock")) return "Boss Trading sun! 1. Pehle paisa mat laga, pehle seekh. 2. Ek trade me apne paise ka 1-2% se zyada risk mat le. 3. Stop Loss hamesha laga. 4. Lalach me mat aa, profit me nikal ja. 5. Roz ka target rakha kar. Tu bata, Crypto dekh raha hai ya Stock? Mai uska pura plan bata deta hu!";
+  if(msg.includes("engineer") || msg.includes("padhai")) return "Boss engineer matlab roz thoda thoda seekhna. Aaj kya topic hai? Maths, Physics ya Code?";
+  if(msg.includes("bacha") || msg.includes("bacha")) return "Boss mai hu na, tujhe har cheez se bachaunga. Koi tension hai to bol de.";
+  if(msg.includes("kaun hai tu")) return "Mai tera JARVIS hu Yaseen, tera dost, tera coder, tera engineer, tera trader. Sab kuch!";
+  if(msg.includes("kya kar sakta")) return "Mai code likh sakta hu, trading sikha sakta hu, padhai kara sakta hu, aur teri har baat yaad rakh sakta hu!";
+  
+  return "Samajh gaya Boss! " + msg + " - ispe mai aur research karke batata hu. Tu thoda detail me bol.";
+}
 // RULES - Boss ka AI, sirf Boss ka
 let memory = JSON.parse(localStorage.getItem("jarvis_memory") || "[]");
 let bossName = "Boss";
@@ -68,7 +86,7 @@ function reply(userMsg){
   else if(m.includes("kal tak") || m.includes("kaam")) ans = "Done Boss! Kal tak karke rakh dunga, pakka! Memory me likh liya.";
   else if(m.includes("secret")) ans = "Boss, ye secret mere paas safe hai, kisi ku nahi bolunga!";
   else if(m.includes("kaun hai tu")) ans = "Main JARVIS hu Boss, sirf tera personal AI, teri style me!";
-  else ans = "Samajh gaya Boss! " + userMsg + " - kar deta hu, Cloud se bhi tez!";
+  else ans = jarvisSoch (userMsg);
   // Point 9,12,14 - Memory
   memory.push(userMsg); localStorage.setItem("jarvis_memory", JSON.stringify(memory));
   addMsg("JARVIS", ans); speak(ans);
