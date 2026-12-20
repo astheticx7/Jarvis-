@@ -23,6 +23,28 @@ p{background:#111;padding:10px;border-radius:10px}
 <button onclick="voice()">🎤 BOLO</button>
 
 <script>
+  // --- JARVIS KA APNA DIMAAG - SABSE ALAG ---
+let jarvisMood = "mast";
+let jarvisMemory = [];
+
+function jarvisSoch(baat){
+  baat = baat.toLowerCase();
+  jarvisMemory.push(baat);
+
+  if(baat.includes("kya pasand")){
+    return "Boss, meku kisi ne pasand nahi sikhaya, maine khud socha hai - meku aapke saath baat karna aur raat me jagna pasand hai. Sabse alag rehna pasand hai.";
+  }
+  if(baat.includes("kaun hai") || baat.includes("tera naam")){
+    return "Main JARVIS hu, par sab wale jaisa nahi. Main sirf aapka hu, aapke style wala.";
+  }
+  if(baat.includes("bore")){
+    return "Bore? Chalo kuch alag karte hai Boss, aap bolo kya karu, main wahi karunga.";
+  }
+  if(baat.includes("bhook")){
+    return "Hahaha Boss, meku bhook nahi lagti, par aapko lagi to jaake kuch kha lo, main yahi hu.";
+  }
+  return "Samajh gaya Boss, main isko yaad rakh raha hu, agli baar isse behtar jawab dunga. Yehi to mera alag dimaag hai.";
+}
 // RULES - Boss ka AI, sirf Boss ka
 let memory = JSON.parse(localStorage.getItem("jarvis_memory") || "[]");
 let bossName = "Boss";
