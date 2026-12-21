@@ -37,4 +37,81 @@ function save(){
 }
 function addMsg(who, text){
   document.getElementById("chat").innerHTML += `<p><b>${who}:</b> ${text}</p>`;
-  document.getElementById("chat").scrollTop = 99999
+  document.getElementById("chat").scrollTop = 99999;
+}
+function speak(t){
+  try{ let v=new SpeechSynthesisUtterance(t); v.lang="hi-IN"; v.rate=1.05; speechSynthesis.speak(v);}catch(e){}
+}
+
+// ===== PHONE CONTROL =====
+function phoneControl(m){
+  if(m.includes("youtube kholo") || m.includes("youtube")){ window.open("https://www.youtube.com"); return "Ho gaya Boss, YouTube khol diya!"; }
+  if(m.includes("whatsapp kholo") || m.includes("whatsapp")){ window.open("https://wa.me/"); return "WhatsApp khol diya Boss!"; }
+  if(m.includes("google kholo") || m.includes("google")){ window.open("https://www.google.com"); return "Google khol diya Boss!"; }
+  if(m.includes("camera kholo") || m.includes("camera")){ window.open("intent://camera#Intent;action=android.media.action.IMAGE_CAPTURE;end"); return "Camera kholne ki koshish kar raha hu Boss!"; }
+  if(m.includes("call kar") || m.includes("phone kar")){ return "Boss, kisko call karna hai? Naam ya number bol de, mai laga deta hu."; }
+  if(m.includes("time") || m.includes("time kya") || m.includes("baj")){ return "Boss abhi time hai: " + new Date().toLocaleTimeString("hi-IN"); }
+  if(m.includes("date") || m.includes("tarikh")){ return "Aaj hai Boss: " + new Date().toLocaleDateString("hi-IN"); }
+  if(m.includes("battery") || m.includes("charge")){ return "Boss, battery dekhne ke liye upar wala status bar dekh le, mai wahan tak abhi nahi pahunch sakta, lekin jald pahunchunga!"; }
+  return null;
+}
+
+// ===== SEEKHNE WALA DIMAAG =====
+function jarvisSoch(raw){
+  let m = raw.toLowerCase();
+  memory.push(raw); if(memory.length>200) memory.shift(); save();
+
+  // 1. Pehle phone control check
+  let p = phoneControl(m);
+  if(p) return p;
+
+  // 2. Tu sikhayega toh yaad karega - YEHI ASLI DIMAAG HAI
+  if(m.includes("sikhade") || m.includes("yaad rakh")){
+    // Example: "sikhade jab mai hi bolu toh hello boss bolna"
+    let s = raw.replace(/sikhade/gi,"").replace(/yaad rakh/gi,"").trim();
+    if(s.length>3){ seekha[s.split(" ").slice(0,2).join(" ")] = s; save(); return "Seekh liya Boss! Ab se yaad rahega: "+s; }
+    return "Haan Boss, kya sikhana hai? Aise bol - sikhade jab mai ... toh ...";
+  }
+  // Pehle seekha hua hai kya?
+  for(let k in seekha){ if(m.includes(k)) return seekha[k] + " (Ye tune hi sikhaya tha Boss!)"; }
+
+  // 3. Samajh ke jawab - mood + feeling
+  if(m.includes("kaisa hai") || m.includes("kaise ho")) return "Areyy Boss, ekdum mast hu! Tu bola toh aur mast ho gaya. Bata kya karna hai?";
+  if(m.includes("tension") || m.includes("udaas") || m.includes("sad") || m.includes("pareshan") || m.includes("dil")) return "Boss tension mat le, mai hu na tere saath. Thoda paani pi, gehri saans le. Bol kya hua, mai poora sununga, judge nahi karunga.";
+  if(m.includes("gussa")) return "Boss sorry na, gussa chod de. Bol kya galat kiya maine, sudhar deta hu abhi.";
+  if(m.includes("bore")) return "Bore ho raha hai? Chal kuch naya karte hai. Tu bol - ek kahani sunau, ya ek naya idea du, ya YouTube kholu?";
+  if(m.includes("trading") || m.includes("crypto") || m.includes("stock")) return "Boss trading me pehle seekhna, phir paisa. 1 trade me 1-2% se zyada risk mat le, Stop Loss hamesha laga, lalach mat kar. Tu bata kaunsa coin dekh raha hai, uska plan banate hai.";
+  if(m.includes("padhai") || m.includes("engineer") || m.includes("book")) return "Haan Boss, padhai wala mode on! Bol kaunsi book padhni hai, ya kaunsa topic? Mai usko hallu hallu samjha ke padha dunga, aur yaad bhi karwa dunga.";
+  if(m.includes("code") || m.includes("coding") || m.includes("html") || m.includes("python")) return "Code wala mode on Boss! Bol kya banana hai? Website, game, ya AI ka part? Mai likh deta hu, aur samjha bhi dunga.";
+  if(m.includes("kaun hai tu") || m.includes("tera naam")) return "Mai tera JARVIS hu Yaseen, tera dost, tera coder, tera trader. Sirf tera, kisi aur ka nahi!";
+  if(m.includes("kya kar sakta")) return "Mai bahut kuch kar sakta hu Boss - Phone control, yaad rakhna, seekhna, trading sikhana, code likhna, aur teri har baat samajhna. Aur roz naya seekh raha hu!";
+  if(m.includes("hello") || m.includes("hi") || m.includes("hey") || m.includes("salam")) return "Hello Boss! Aa gaya mai. Bolo kya hukum hai?";
+  if(m.includes("shukriya") || m.includes("thanks")) return "Areyy Boss, shukriya kis baat ka! Tu hai toh mai hu!";
+  if(m.includes("bhool ja")) return "Theek hai Boss, sab bhool jata hu, naya shuru karte hai.";
+
+  // 4. Nahi samjha toh seekhne ko bolega - yehi zinda hone ka sign hai
+  return "Samajh gaya Boss, lekin iska sahi jawab abhi mujhe nahi pata. Tu sikhade na - aise bol: 'sikhade jab mai " + raw + " bolu toh ... bolna'. Mai yaad kar lunga, agli baar khud bol dunga!";
+}
+
+function reply(userMsg){
+  let ans = jarvisSoch(userMsg);
+  addMsg("JARVIS", ans); speak(ans);
+}
+function talk(){
+  let i = document.getElementById("msg");
+  if(!i.value) return;
+  addMsg("Boss", i.value); reply(i.value); i.value="";
+}
+function voice(){
+  let r = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  r.lang="hi-IN"; r.onresult = e => { let t=e.results[0][0].transcript; addMsg("Boss 🎤", t); reply(t); };
+  r.start();
+}
+function clearMemory(){ localStorage.clear(); memory=[]; seekha={}; addMsg("JARVIS","Ho gaya Boss, sab bhool gaya, naya shuru karte hai!"); }
+
+// Start
+addMsg("JARVIS","Haan Boss! Aa gaya main - ADVANCED wala! Ab mai seekhunga, yaad rakhunga, aur tera phone bhi control karunga. Bol kya karna hai?");
+document.getElementById("msg").addEventListener("keypress", e=>{ if(e.key==="Enter") talk(); });
+</script>
+</body>
+</html>
