@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JARVIS ADVANCED - Boss ka AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#000;color:#ff1a1a;font-family:Arial;text-align:center;padding:20px}
+#circle{width:160px;height:160px;border:3px solid #ff1a1a;border-radius:50%;margin:20px auto;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px #ff0000;font-weight:bold;font-size:22px;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 10px #ff0000}50%{box-shadow:0 0 50px #ff0000}100%{box-shadow:0 0 10px #ff0000}}
+#chat{background:#111;padding:15px;border-radius:15px;text-align:left;min-height:300px;max-height:450px;overflow:auto;border:2px solid #ff1a1a;box-shadow:0 0 20px #ff0000}
+input{padding:13px;width:72%;border-radius:12px;border:1px solid #ff1a1a;background:#222;color:#fff;font-size:16px}
+button{padding:13px 20px;margin:5px;font-size:16px;border-radius:12px;border:none;background:#ff1a1a;color:#fff;font-weight:bold;box-shadow:0 0 15px #ff0000}
+h1{color:#ff1a1a;text-shadow:0 0 20px #ff0000,0 0 40px #ff0000}
+.small{color:#aaa;font-size:13px}
+</style>
+</head>
+<body>
+<h1>JARVIS ADVANCED</h1>
+<div id="circle">JARVIS</div>
+<p class="small">Boss ka Jita Jagta AI - Seekhta hai, Yaad rakhta hai, Phone control karta hai</p>
+<div id="chat"></div><br>
+<input id="msg" placeholder="Boss, bolo... jaise - YouTube kholo, yaad rakh, sikhade...">
+<br><br>
+<button onclick="talk()">BHEJO</button>
+<button onclick="voice()">🎤 BOLO</button>
+<button onclick="clearMemory()">🧹 Bhool Ja</button>
+
+<script>
+// ===== JARVIS KA DIMAAG - MEMORY =====
+let memory = JSON.parse(localStorage.getItem("jarvis_adv_memory") || "[]");
+let seekha = JSON.parse(localStorage.getItem("jarvis_seekha") || "{}");
+let mood = "mast";
+
+function save(){
+  localStorage.setItem("jarvis_adv_memory", JSON.stringify(memory));
+  localStorage.setItem("jarvis_seekha", JSON.stringify(seekha));
+}
+function addMsg(who, text){
+  document.getElementById("chat").innerHTML += `<p><b>${who}:</b> ${text}</p>`;
+  document.getElementById("chat").scrollTop = 99999
