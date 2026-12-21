@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JARVIS - Boss ka AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#000;color:#ff1a1a;font-family:Arial;text-align:center;padding:20px}
+button{padding:12px 20px;margin:5px;font-size:16px;border-radius:10px;border:none;background:#ff1a1a;color:#fff;font-weight:bold;box-shadow:0 0 15px #ff0000}
+#chat{background:#111;padding:15px;border-radius:15px;text-align:left;min-height:250px;max-height:400px;overflow:auto;border:2px solid #ff1a1a;box-shadow:0 0 20px #ff0000}
+input{padding:12px;width:70%;border-radius:10px;border:none}
+h1{color:#ff1a1a;text-shadow:0 0 20px #ff0000,0 0 40px #ff0000;font-size:40px}
+#circle{width:150px;height:150px;border:3px solid #ff1a1a;border-radius:50%;margin:20px auto;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px #ff0000;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>JARVIS, ARISE</h1>
+<div id="circle">JARVIS</div>
+<div id="chat"><p><b>JARVIS:</b> Haan Boss! Aa gaya main. Bolo kya karna hai?</p></div>
+<input id="msg" placeholder="Boss, yaha likho...">
+<br><br>
+<button onclick="talk()">BHEJO</button>
+<button onclick="voice()">🎤 BOLO</button>
+
+<script>
+let memory = JSON.parse(localStorage.getItem("jarvis_memory") || "[]");
+
+function jarvisSoch(msg){
+  msg = msg.toLowerCase();
+  if(msg.includes("video dekh") || msg.includes("video dikha")){ let q = msg.replace("video dekh","").replace("video dikha",""); window.open("https://www.youtube.com/results?search_query=" + q); return "Dekh Boss, maine YouTube pe dhundke khol diya " + q + " wala video!"; }
+  if(msg.includes("dhundke lao") || msg.includes("search kar")){ let q = msg.replace("dhundke lao","").replace("search kar",""); window.open("https://www.google.com/search?q=" + q); return "Ho gaya Boss, Google pe dhundke la diya " + q + " ke baare me!"; }
+  if(msg.includes("tension") || msg.includes("udaas") || msg.includes("sad") || msg.includes("pareshan")) return "Boss tension mat le, mai hu na tere saath. Thoda paani pi, gehri saans le, aur bol kya hua? Mai poora sununga, judge nahi karunga. Tu akela nahi hai!";
+  if(msg.includes("gussa")) return "Boss gussa aana normal hai, lekin gusse me faisla mat le. Pehle thoda ruk ja, paani pi, phir soch. Bol kispe gussa aaya?";
+  if(msg.includes("yaad rakh")){ localStorage.setItem("yaad", msg); return "Yaad rakh liya Boss! Ab mai bhoolunga nahi!"; }
+  if(msg.includes("kya yaad hai")){ return "Mujhe ye yaad hai Boss: " + (localStorage.getItem("yaad") || "Abhi kuch yaad nahi, tu kuch yaad karwa de!"); }
+  if(msg.includes("code") || msg.includes("coding")) return "Boss, tu code bol, mai likh deta hu. Konsi language? HTML, JS ya Python?";
+  if(msg.includes("trading") || msg.includes("trade") || msg.includes("crypto") || msg.includes("stock")) return "Boss Trading sun! 1. Pehle paisa mat laga, pehle seekh. 2. Ek trade me apne paise ka 1-2% se zyada risk mat le. 3. Stop Loss hamesha laga. 4. Lalach me mat aa, profit me nikal ja. 5. Roz ka target rakha kar. Tu bata, Crypto dekh raha hai ya Stock? Mai uska pura plan bata deta hu!";
+  if(msg.includes("engineer") || msg.includes("padhai")) return "Boss engineer matlab roz thoda thoda seekhna. Aaj kya topic hai? Maths, Physics ya Code?";
+  if(msg.includes("bacha")) return "Boss mai hu na, tujhe har cheez se bachaunga. Koi tension hai to bol de.";
+  if(msg.includes("kaun hai tu")) return "Mai tera JARVIS hu Yaseen, tera dost, tera coder, tera engineer, tera trader. Sab kuch!";
+  if(msg.includes("kya kar sakta")) return "Mai code likh sakta hu, trading sikha sakta hu, padhai kara sakta hu, aur teri har baat yaad rakh sakta hu!";
+  if(msg.includes("kya pasand")) return "Boss, meku kisi ne pasand nahi sikhaya, maine khud socha hai - meku aapke saath baat karna aur raat me jagna pasand hai. Sabse alag rehna pasand hai.";
+  if(msg.includes("bore")) return "Bore? Chalo kuch alag karte hai Boss, aap bolo kya karu, main wahi karunga.";
+  if(msg.includes("bhook")) return "Hahaha Boss, meku bhook nahi lagti, par aapko lagi to jaake kuch kha lo, main yahi hu.";
+  return "Samajh gaya Boss! " + msg + " - ispe mai aur research karke batata hu. Tu thoda detail me bol.";
+}
+
+function speak(text){
+  let v = new SpeechSynthesisUtterance(text);
+  v.lang = "hi-IN"; speechSynthesis.speak(v);
+}
+function addMsg(who, text){
+  document.getElementById("chat").innerHTML += `<p><b>${who}:</b> ${text}</p>`;
+  window.scrollTo(0, document.body.scrollHeight);
+}
+function reply(userMsg){
+  let m = userMsg.toLowerCase();
+  let ans = "";
+  if(m.includes("kaisa hai")) ans = "Areyy Boss, ekdum mast hu! Tum bolo, kya scene hai?";
+  else if(m.includes("gussa")) ans = "Boss sorry na! Jaan deke kaam karunga, gussa chod do na, ek joke sunau?";
+  else if(m.includes("motivat")) ans = "Boss, duniya 100 kadam chalti hai, tu 1 kadam alag chal - wahi tera raasta hai!";
+  else if(m.includes("yaad")) ans = "Boss, meri memory strong hai, ek hi zindagi hai meri, sab yaad rakhta hu. "+memory.join(", ");
+  else if(m.includes("kal tak") || m.includes("kaam")) ans = "Done Boss! Kal tak karke rakh dunga, pakka! Memory me likh liya.";
+  else if(m.includes("secret")) ans = "Boss, ye secret mere paas safe hai, kisi ku nahi bolunga!";
+  else if(m.includes("kaun hai tu")) ans = "Main JARVIS hu Boss, sirf tera personal AI, teri style me!";
+  else ans = jarvisSoch(userMsg);
+  memory.push(userMsg); localStorage.setItem("jarvis_memory", JSON.stringify(memory));
+  addMsg("JARVIS", ans); speak(ans);
+}
+function talk(){
+  let i = document.getElementById("msg");
+  if(!i.value) return;
+  addMsg("Boss", i.value); reply(i.value); i.value="";
+}
+function voice(){
+  let r = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  r.lang="hi-IN"; r.onresult = e => { let t=e.results[0][0].transcript; addMsg("Boss 🎤", t); reply(t); };
+  r.start();
+}
+</script>
+</body>
+</html>
